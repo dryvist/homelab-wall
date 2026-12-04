@@ -71,7 +71,7 @@ test('router identities require real use and fall back when the usage query fail
 });
 
 test('rates, cache ratios, and measured efficiency have the expected windows and labels', () => {
-  assert.match(Q.engineDecode, /rate\(vllm:generation_tokens_total\{job="llm_gpu_engine"\}\[5m\]\)/);
+  assert.match(Q.engineDecode, /rate\(llamacpp:tokens_predicted_total\{job="llm_gpu_engine"\}\[5m\]\)/);
   assert.match(Q.engineDecode, /llamacpp:tokens_predicted_total/);
   assert.match(Q.enginePrefill, /llamacpp:prompt_tokens_total/);
   for (const key of ['enginePrefixPercent', 'engineSpecPercent']) assert.match(Q[key], /> 0/);
@@ -91,15 +91,15 @@ test('compound source ages require every raw input and efficiency uses raw token
   assert.match(prefix, /vllm:prefix_cache_queries_total\{job="llm_gpu_engine"\}.* < .*vllm:prefix_cache_hits_total\{job="llm_gpu_engine"\}/);
 
   const spec = Q.engineSpecSourceAge;
-  assert.match(spec, /vllm:spec_decode_num_accepted_tokens_total.* <= .*vllm:spec_decode_num_draft_tokens_total/);
   assert.match(spec, /llamacpp:spec_decode_num_accepted_tokens_total.* <= .*llamacpp:spec_decode_num_draft_tokens_total/);
-  assert.equal((spec.match(/ < /g) || []).length, 2);
+  assert.doesNotMatch(spec, /model_name/);
+  assert.equal((spec.match(/ < /g) || []).length, 1);
 
   const jouleAge = Q.acceleratorTokensPerJouleSourceAge;
   for (const selector of [
-    'vllm:generation_tokens_total{job="llm_gpu_engine"}',
     'llamacpp:tokens_predicted_total{job="llm_gpu_engine"}',
-    'litellm_output_tokens_metric_total{job="llm_router",model="mlx-community/Qwen3.8-27B-4bit",team!="litellm-internal-health-check"}',
+    'llamacpp:tokens_predicted_total{job="llm_gpu_engine"}',
+    'litellm_output_tokens_metric_total{job="llm_router",model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp",team!="litellm-internal-health-check"}',
   ]) assert.ok(jouleAge.includes(selector));
   assert.match(jouleAge, /"accelerator", "gpu-primary", "accelerator", "\^\$"/);
   assert.match(jouleAge, /"accelerator", "gpu-secondary", "accelerator", "\^\$"/);
@@ -114,6 +114,14 @@ test('compound source ages require every raw input and efficiency uses raw token
 });
 
 test('llama.cpp branches preserve guest identity without requiring model metadata', () => {
+  for (const key of ['engineDecode', 'enginePrefill', 'engineRunning', 'engineWaiting', 'engineSpecPercent']) {
+    assert.doesNotMatch(BENCHMARK_Q[key], /model_name/);
+    assert.match(BENCHMARK_Q[key], /by \(backend, guest\)/);
+  }
+  for (const key of ['engineDecodeSourceAge', 'enginePrefillSourceAge', 'engineRunningSourceAge', 'engineWaitingSourceAge', 'engineSpecSourceAge']) {
+    assert.doesNotMatch(BENCHMARK_SOURCE_AGE_Q[key], /model_name/);
+    assert.match(BENCHMARK_SOURCE_AGE_Q[key], /by \(backend, guest\)/);
+  }
   for (const expr of Object.values(BENCHMARK_Q)) {
     const llama = expr.split(' or ').filter((branch) => branch.includes('llamacpp:'));
     for (const branch of llama) {

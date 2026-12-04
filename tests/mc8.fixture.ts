@@ -45,8 +45,9 @@ export function mc8Answer(expr: string, rows: TokenFixtureRow[] = tokenRows) {
   if ([Q.mc8Failures15mSourceTime, Q.mc8Fallbacks15mSourceTime].includes(expr)) return vec(classLabels.map((labels) => [labels, Date.now() / 1000]));
   if (expr === Q.mc8TopModelsLocalSourceTime) return vec(classRows.filter((labels) => labels.tag_telemetry_billing_class_local === 'true').map((labels) => [labels, Date.now() / 1000]));
   if (expr === Q.mc8TopModelsCloudSourceTime) return vec(classRows.filter((labels) => labels.tag_telemetry_billing_class_local !== 'true').map((labels) => [labels, Date.now() / 1000]));
-  if ([Q.mc8InFlightSourceTime, Q.mc8SpendSourceTime, Q.mc8TtftLocalSourceTime, Q.mc8TtftCloudSourceTime,
-    Q.mc8VllmSourceTime, Q.mc8LlamaSourceTime].includes(expr)) return vec([[{}, Date.now() / 1000]]);
+  if ([Q.mc8InFlightSourceTime, Q.mc8SpendSourceTime, Q.mc8TtftLocalSourceTime, Q.mc8TtftCloudSourceTime].includes(expr)) return vec([[{}, Date.now() / 1000]]);
+  if (expr === Q.mc8VllmSourceTime) return vec([[{ accelerator: 'gpu-primary' }, Date.now() / 1000]]);
+  if (expr === Q.mc8LlamaSourceTime) return vec([[{ accelerator: 'gpu-secondary' }, Date.now() / 1000]]);
   if (expr === Q.mc8FailuresSourceTime || expr === Q.mc8FallbacksSourceTime) return vec(modelRows.map((m) => [{ model: m.model, api_provider: m.api_provider }, Date.now() / 1000]));
   if (expr === Q.mc8InputRate) return vec(rows.map((row) => [row.labels, row.input]));
   if (expr === Q.mc8OutputRate) return vec(rows.map((row) => [row.labels, row.output]));
@@ -59,8 +60,8 @@ export function mc8Answer(expr: string, rows: TokenFixtureRow[] = tokenRows) {
   if (expr === Q.mc8Fallbacks15m) return vec([[{ tag_telemetry_billing_class_local: 'true' }, 0], [{ tag_telemetry_billing_class_local: 'false' }, 1]]);
   if (expr === Q.mc8TopModelsLocal) return vec([[{ model: 'local-model', tag_telemetry_billing_class_local: 'true' }, 17]]);
   if (expr === Q.mc8TopModelsCloud) return vec([[{ model: 'subscription-model', tag_telemetry_billing_class_local: 'false' }, 12], [{ model: 'paid-model', tag_telemetry_billing_class_local: 'false' }, 8]]);
-  if (expr === Q.vllmRunning) return vec([[{}, 2]]);
-  if (expr === Q.llamaRunning) return vec([[{}, 1]]);
+  if (expr === Q.vllmRunning) return vec([[{ accelerator: 'gpu-primary' }, 2]]);
+  if (expr === Q.llamaRunning) return vec([[{ accelerator: 'gpu-secondary' }, 1]]);
   if (expr === Q.mc8InFlight) return vec([[{}, 7]]);
   if (expr === Q.mc8SpendCents) return vec([[{}, 123.4]]);
   if (expr === Q.mc8TtftLocalP95) return vec([[{}, 0.21]]);

@@ -159,8 +159,8 @@ test('spend, in-flight, split TTFT and failure freshness read their raw-series s
   assert.equal(Q.mc8TtftCloudSourceTime, `max(tlast_over_time(litellm_llm_api_time_to_first_token_metric_bucket{job="llm_router",tag_telemetry_billing_class_local!="true",${H}}[5m]))`);
   assert.equal(Q.mc8TtftLocalP95, `histogram_quantile(0.95, sum by (le) (increase(litellm_llm_api_time_to_first_token_metric_bucket{job="llm_router",tag_telemetry_billing_class_local="true",${H}}[5m])))`);
   assert.equal(Q.mc8TtftCloudP95, `histogram_quantile(0.95, sum by (le) (increase(litellm_llm_api_time_to_first_token_metric_bucket{job="llm_router",tag_telemetry_billing_class_local!="true",${H}}[5m])))`);
-  assert.equal(Q.mc8VllmSourceTime, 'max by (instance) (tlast_over_time(vllm:num_requests_running[5m]))');
-  assert.equal(Q.mc8LlamaSourceTime, 'max by (instance) (tlast_over_time(llamacpp:requests_processing[5m]))');
+  assert.equal(Q.mc8VllmSourceTime, 'max by (instance) (tlast_over_time(llamacpp:requests_processing{accelerator="gpu-primary"}[5m]))');
+  assert.equal(Q.mc8LlamaSourceTime, 'max by (instance) (tlast_over_time(llamacpp:requests_processing{accelerator="gpu-secondary"}[5m]))');
   assert.equal(Q.mc8FailuresSourceTime, 'max by (model, api_provider) (tlast_over_time(litellm_deployment_failure_responses_total{job="llm_router"}[5m]))');
   assert.equal(Q.mc8FallbacksSourceTime, 'max by (model, api_provider) (tlast_over_time(litellm_deployment_failed_fallbacks_total{job="llm_router"}[5m]))');
   // Evaluation time is fresh (1300 s) but the raw sample is 1000 s old: the reading is stale.

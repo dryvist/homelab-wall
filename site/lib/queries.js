@@ -105,8 +105,8 @@ export const Q = {
   // Each model's serving URL. mc3 matches the URL's host against the host of the device series above.
   llmApiBase: 'max by (litellm_model_name, api_base, api_provider) (litellm_deployment_state)',
   // Requests in flight per local inference server, and across the whole router.
-  vllmRunning: 'sum by (instance) (vllm:num_requests_running)',
-  llamaRunning: 'sum by (instance) (llamacpp:requests_processing)',
+  vllmRunning: 'sum by (instance) (llamacpp:requests_processing{accelerator="gpu-primary"})',
+  llamaRunning: 'sum by (instance) (llamacpp:requests_processing{accelerator="gpu-secondary"})',
   routerInFlight: 'sum(litellm_in_flight_requests)',
   // MC8: retain caller dimensions only on the token edges; all other queries aggregate early.
   // MC4 media acquisition panels. Keep each expression unique: queries.json is the feed allow-list.
@@ -165,8 +165,8 @@ export const Q = {
   mc8InFlightSourceTime: 'max(tlast_over_time(litellm_in_flight_requests{job="llm_router"}[5m]))',
   mc8TtftLocalSourceTime: `max(tlast_over_time(litellm_llm_api_time_to_first_token_metric_bucket{job="llm_router",tag_telemetry_billing_class_local="true",${REAL_USE}}[5m]))`,
   mc8TtftCloudSourceTime: `max(tlast_over_time(litellm_llm_api_time_to_first_token_metric_bucket{job="llm_router",tag_telemetry_billing_class_local!="true",${REAL_USE}}[5m]))`,
-  mc8VllmSourceTime: 'max by (instance) (tlast_over_time(vllm:num_requests_running[5m]))',
-  mc8LlamaSourceTime: 'max by (instance) (tlast_over_time(llamacpp:requests_processing[5m]))',
+  mc8VllmSourceTime: 'max by (instance) (tlast_over_time(llamacpp:requests_processing{accelerator="gpu-primary"}[5m]))',
+  mc8LlamaSourceTime: 'max by (instance) (tlast_over_time(llamacpp:requests_processing{accelerator="gpu-secondary"}[5m]))',
   mc8FailuresSourceTime: 'max by (model, api_provider) (tlast_over_time(litellm_deployment_failure_responses_total{job="llm_router"}[5m]))',
   mc8FallbacksSourceTime: 'max by (model, api_provider) (tlast_over_time(litellm_deployment_failed_fallbacks_total{job="llm_router"}[5m]))',
   // Provider spend series exist only after that provider is used, so router liveness is the freshness signal.

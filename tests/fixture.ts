@@ -258,11 +258,11 @@ export function answer(q: string, opts: AnswerOpts = {}): unknown[] {
     [{ litellm_model_name: 'model-mini', api_provider: 'provider-b' }, 1],
     ...(opts.extraApiBase ?? []).map((labels): [Record<string, string>, number] => [labels, 1]),
   ]);
-  if (q.includes('vllm:num_requests_running')) return vec([
-    [{ instance: 'gpu-a:8000' }, opts.vllmRunning ?? 0],
+  if (q.includes('llamacpp:requests_processing') && q.includes('accelerator="gpu-primary"')) return vec([
+    [{ instance: 'gpu-a:8000', accelerator: 'gpu-primary' }, opts.vllmRunning ?? 0],
     ...(opts.extraLocal ?? []).map(([instance, v]): [Record<string, string>, number] => [{ instance }, v]),
   ]);
-  if (q.includes('llamacpp:requests_processing')) return vec([[{ instance: 'gpu-b:8080' }, opts.llamaRunning ?? 0]]);
+  if (q.includes('llamacpp:requests_processing') && q.includes('accelerator="gpu-secondary"')) return vec([[{ instance: 'gpu-b:8080', accelerator: 'gpu-secondary' }, opts.llamaRunning ?? 0]]);
   if (q.includes('litellm_in_flight_requests')) return vec([[{}, opts.inflight ?? 3]]);
   if (q.includes('litellm_deployment_state')) return vec([[{ litellm_model_name: 'model-large' }, 0], [{ litellm_model_name: 'model-coder' }, 0], [{ litellm_model_name: 'model-small' }, 2], [{ litellm_model_name: 'model-mini' }, 0], [{ litellm_model_name: 'model-unused' }, 0]]);
   if (q.includes('litellm_output_tokens')) return vec([[{ model: 'model-large' }, 38], [{ model: 'model-coder' }, 91], [{ model: 'model-small' }, 0], [{ model: 'model-mini' }, 0], [{ model: 'model-unused' }, 0]]);
