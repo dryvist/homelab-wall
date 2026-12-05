@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.30.0](https://github.com/dryvist/homelab-wall/compare/v0.29.0...v0.30.0) (2026-12-05)
+
+
+### Features
+
+* import AGENTS.md from CLAUDE.md ([#196](https://github.com/dryvist/homelab-wall/issues/196)) ([2f3ea45](https://github.com/dryvist/homelab-wall/commit/2f3ea450bc508df3d6143620080110c70b1a007c))
+
 ## [0.29.0](https://github.com/dryvist/homelab-wall/compare/v0.28.0...v0.29.0) (2026-12-05)
 
 
