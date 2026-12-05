@@ -14,10 +14,10 @@ export default defineConfig({
   // CI renders WebGL and DPR 2 pages in software on a shared 4-vCPU runner, so a poll's render can take
   // longer than locally; assertions still have to pass, only the wait is longer.
   expect: { timeout: process.env.CI ? 10_000 : 5_000 },
-  // Shards split by test, not by file, so ci.yml's three shards per project stay balanced.
+  // Shards split by test, not by file, so ci-gate.yml's three shards per project stay balanced.
   fullyParallel: true,
-  // ci.yml runs a third of one Playwright project per job (its own runner) instead of the full 8-project
-  // matrix on one runner — that's what fixed the resource contention (see ci.yml). Each shard's
+  // ci-gate.yml runs a third of one Playwright project per job (its own runner) instead of the full 8-project
+  // matrix on one runner — that's what fixed the resource contention (see ci-gate.yml). Each shard's
   // tests still get the CPU-based default worker count, same as a local run.
   use: {
     baseURL: wallUrl || 'http://127.0.0.1:4173',

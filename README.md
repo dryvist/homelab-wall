@@ -3,7 +3,7 @@
 Static wall-display pages for a homelab and its AI fleet, rotated full screen, for anyone who runs a 24/7 kiosk
 display of their estate.
 
-[![CI](https://github.com/dryvist/homelab-wall/actions/workflows/ci.yml/badge.svg)](https://github.com/dryvist/homelab-wall/actions/workflows/ci.yml)
+[![CI](https://github.com/dryvist/homelab-wall/actions/workflows/ci-gate.yml/badge.svg)](https://github.com/dryvist/homelab-wall/actions/workflows/ci-gate.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 ## Requirements
