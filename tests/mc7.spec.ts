@@ -14,7 +14,7 @@ for (const snapshot of [false, true]) {
     await expect(page).toHaveTitle('MC7 · AI Benchmark Cockpit');
     const engine = page.locator('.card[data-backend="llamacpp"][data-model="gpu-primary · llama.cpp"]');
     for (const [key, expected] of Object.entries({
-      engineDecode: '120.0', enginePrefill: '800.0', engineRunning: '3', engineWaiting: '2', engineSpecPercent: '75.0',
+      engineDecode: '120.0', enginePrefill: '800.0', engineRunning: '3', engineWaiting: '2', engineSpecPercent: '75.0%',
     })) await expect(engine.locator(`[data-metric="${key}"]`)).toHaveText(expected);
     for (const canvas of await engine.locator('canvas').all()) await expect(canvas).toHaveAttribute('data-samples', '41');
     const legacy = page.locator('.card[data-backend="vllm"][data-model="engine-large"]');
