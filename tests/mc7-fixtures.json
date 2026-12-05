@@ -2,8 +2,8 @@
   "engineDecode": [
     {
       "labels": {
-        "backend": "vllm",
-        "model": "engine-large"
+        "backend": "llamacpp",
+        "guest": "gpu-primary"
       },
       "value": 120
     },
@@ -18,8 +18,8 @@
   "enginePrefill": [
     {
       "labels": {
-        "backend": "vllm",
-        "model": "engine-large"
+        "backend": "llamacpp",
+        "guest": "gpu-primary"
       },
       "value": 800
     },
@@ -98,8 +98,8 @@
   "engineRunning": [
     {
       "labels": {
-        "backend": "vllm",
-        "model": "engine-large"
+        "backend": "llamacpp",
+        "guest": "gpu-primary"
       },
       "value": 3
     },
@@ -114,8 +114,8 @@
   "engineWaiting": [
     {
       "labels": {
-        "backend": "vllm",
-        "model": "engine-large"
+        "backend": "llamacpp",
+        "guest": "gpu-primary"
       },
       "value": 2
     },
@@ -148,8 +148,8 @@
   "engineSpecPercent": [
     {
       "labels": {
-        "backend": "vllm",
-        "model": "engine-large"
+        "backend": "llamacpp",
+        "guest": "gpu-primary"
       },
       "value": 75
     },
