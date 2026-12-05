@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.29.0](https://github.com/dryvist/homelab-wall/compare/v0.28.0...v0.29.0) (2026-12-05)
+
+
+### Features
+
+* **wall:** query Qwen4 and llama.cpp series ([#192](https://github.com/dryvist/homelab-wall/issues/192)) ([53f55bb](https://github.com/dryvist/homelab-wall/commit/53f55bb20ac30f766cedb014b07fc9abf40800f2))
+
 ## [0.28.0](https://github.com/dryvist/homelab-wall/compare/v0.27.0...v0.28.0) (2026-11-23)
 
 
