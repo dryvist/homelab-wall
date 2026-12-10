@@ -83,13 +83,12 @@ export function shapeRates(input, output) {
   const local = [...models.values()].filter((m) => m.bank === 'local').reduce((s, m) => s + m.rate, 0);
   const cloud = [...models.values()].filter((m) => m.bank !== 'local').reduce((s, m) => s + m.rate, 0);
   const unknown = [...models.values()].filter((m) => m.bank === 'unknown').reduce((s, m) => s + m.rate, 0);
-  const cloudTotal = [...models.values()].filter((m) => m.bank !== 'local').reduce((s, m) => s + m.rate, 0);
   return { callers: [...callers.values()].sort(byClassRate),
     models: [...models.values()].sort((a, b) => b.rate - a.rate || a.id.localeCompare(b.id)), routes: [...routes.values()],
     localRate: [...models.values()].some((m) => m.bank === 'local') ? local : null,
     cloudRate: [...models.values()].some((m) => m.bank !== 'local') ? cloud : null,
     // Unknown billing rows are non-local, so their coverage is measured within cloud traffic only.
-    unclassifiedShare: cloudTotal > 0 ? 100 * unknown / cloudTotal : null };
+    unclassifiedShare: cloud > 0 ? 100 * unknown / cloud : null };
 }
 
 export function splitInFlight(routerRows, vllmRows, llamaRows) {
