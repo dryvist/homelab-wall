@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.31.0](https://github.com/dryvist/homelab-wall/compare/v0.30.0...v0.31.0) (2026-12-12)
+
+
+### Features
+
+* **agent:** opencode-qwen run j-28fde0ea852dc7b2 ([03b94cc](https://github.com/dryvist/homelab-wall/commit/03b94ccf1563ee06acdc3f95d74db90eac5087d4))
+
+
+### Bug Fixes
+
+* **flake:** fetch nix-devenv from jpe-nix ([#199](https://github.com/dryvist/homelab-wall/issues/199)) ([03b94cc](https://github.com/dryvist/homelab-wall/commit/03b94ccf1563ee06acdc3f95d74db90eac5087d4))
+
 ## [0.30.0](https://github.com/dryvist/homelab-wall/compare/v0.29.0...v0.30.0) (2026-12-05)
 
 
