@@ -1,7 +1,7 @@
 {
   description = "Development shell";
 
-  inputs.nix-devenv.url = "github:dryvist/nix-devenv?ref=v0";
+  inputs.nix-devenv.url = "github:jpe-nix/nix-devenv?ref=v0";
 
   outputs =
     { nix-devenv, ... }:
