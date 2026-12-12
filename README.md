@@ -3,7 +3,7 @@
 Static wall-display pages for a homelab and its AI fleet, rotated full screen, for anyone who runs a 24/7 kiosk
 display of their estate.
 
-[![CI](https://github.com/dryvist/homelab-wall/actions/workflows/ci-gate.yml/badge.svg)](https://github.com/dryvist/homelab-wall/actions/workflows/ci-gate.yml)
+[![CI](https://github.com/jpe-siem-observability/homelab-wall/actions/workflows/ci-gate.yml/badge.svg)](https://github.com/jpe-siem-observability/homelab-wall/actions/workflows/ci-gate.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 ## Requirements
@@ -17,7 +17,7 @@ display of their estate.
 Run it locally from a clone:
 
 ```sh
-git clone https://github.com/dryvist/homelab-wall.git
+git clone https://github.com/jpe-siem-observability/homelab-wall.git
 cd homelab-wall
 npm ci
 node scripts/vendor-three.mjs
@@ -37,7 +37,7 @@ python3 -m http.server 4173 --bind localhost --directory site
 
 Deploy a release:
 
-- Each [release](https://github.com/dryvist/homelab-wall/releases) attaches `homelab-wall-site.tar.gz` and its
+- Each [release](https://github.com/jpe-siem-observability/homelab-wall/releases) attaches `homelab-wall-site.tar.gz` and its
   `homelab-wall-site.tar.gz.sha256`.
 - The tarball holds the contents of `site/` at its root. Extract it into the web root.
 - The deployment adds `/config.json`, and serves either a read-only Prometheus gateway at `/api/prom/` or a snapshot

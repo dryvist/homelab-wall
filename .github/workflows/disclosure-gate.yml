@@ -1,5 +1,5 @@
 ---
-# Disclosure Gate — thin wrapper over the dryvist org reusable workflow
+# Disclosure Gate — thin wrapper over the JacobPEvans/.github reusable workflow
 #
 # Delegates the gitleaks and disclosure-denylist checks to
 # `JacobPEvans/.github/.github/workflows/_disclosure-gate.yml@v1

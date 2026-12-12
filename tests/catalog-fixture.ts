@@ -3,7 +3,7 @@ import type { Page, Route } from '@playwright/test';
 // mc5: fixture shape for the public GitHub API (site/mc5/mc5.js fetches api.github.com directly,
 // no token) — routed below so CI never hits the real network. Event/repo/release fields are only
 // the subset mc5.js reads.
-export const GH_ORG = 'dryvist';
+export const GH_ORG = 'jpe-siem-observability';
 export const ghEvents = [
   { id: 'e1', type: 'PushEvent', actor: { login: 'octocat' }, repo: { name: `${GH_ORG}/wall-repo` }, payload: { commits: [{}, {}] }, created_at: new Date(Date.now() - 30_000).toISOString() },
   { id: 'e2', type: 'PullRequestEvent', actor: { login: 'hubot' }, repo: { name: `${GH_ORG}/proxmox-repo` }, payload: { action: 'opened', pull_request: { merged: false } }, created_at: new Date(Date.now() - 90_000).toISOString() },

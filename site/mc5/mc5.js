@@ -104,7 +104,7 @@ function fitCanvas(cell, canvas, draw) {
  * Event and release data use conditional requests and a local cache. Failed requests keep cached
  * values available so panels can identify them as stale.
  * ========================================================================================== */
-const GH_ORG = 'dryvist';
+const GH_ORG = 'jpe-siem-observability';
 const GH_API = 'https://api.github.com';
 const TAU = Math.PI * 2;
 
