@@ -236,6 +236,7 @@ async function goTo(requestedIndex) {
   try {
     const idx = await resolveSlide(target);
     if (idx !== null) await commit(idx);
+    else scheduleRotate(); // no slide is ready: look again after the next hold
   } finally {
     busy = false;
   }

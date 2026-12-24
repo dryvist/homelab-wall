@@ -40,7 +40,8 @@ test('a slide whose ready arrives after the probe timeout rejoins rotation on th
 
 // A slide's render loop posts 'ready' and stops on 'idle', so 'idle' may only follow 'ready'.
 test('a hidden slide is paused only after it is ready', async ({ page }) => {
-  await mockSlides(page);
+  await page.clock.install();
+  await mockSlides(page, 30);
   await page.route('**/slide-b', (r) => r.fulfill({
     contentType: 'text/html',
     body: '<!doctype html><title>Slide B</title><script>window.got = [];' +
@@ -49,11 +50,33 @@ test('a hidden slide is paused only after it is ready', async ({ page }) => {
   await page.goto('/');
   await expect.poll(() => activeSlideUrl(page)).toContain('/slide-a');
 
-  const slideB = page.frames().find((f) => f.url().includes('/slide-b'))!;
-  const got = () => slideB.evaluate(() => (window as unknown as { got: string[] }).got);
+  const slideB = () => page.frames().find((f) => f.url().includes('/slide-b'));
+  const got = async () => await slideB()?.evaluate(() => (window as unknown as { got?: string[] }).got) ?? null;
+  await expect.poll(got).toEqual([]);
+  await page.clock.fastForward(10_000); // slide-b is not ready, so slide-a -> slide-c
+  await expect.poll(() => activeSlideUrl(page)).toContain('/slide-c');
   expect(await got()).toEqual([]);
-  await slideB.evaluate(() => parent.postMessage({ wall: 'ready' }, '*'));
+  await slideB()!.evaluate(() => parent.postMessage({ wall: 'ready' }, '*'));
   await expect.poll(got).toEqual(['idle']);
+});
+
+test('rotation goes on after a start without any ready slide', async ({ page }) => {
+  await page.clock.install();
+  await mockSlides(page, 30);
+  await page.route(/\/slide-[abc]$/, (r) => r.fulfill({
+    contentType: 'text/html', body: '<!doctype html><title>Slow slide</title>',
+  }));
+  await page.goto('/');
+  await expect.poll(() => page.frames().filter((f) => /\/slide-[abc]$/.test(f.url())).length).toBe(3);
+  await page.clock.fastForward(6_000); // every probe lapses; the first slide is shown anyway
+  await expect.poll(() => activeSlideUrl(page)).toContain('/slide-a');
+  await page.clock.fastForward(10_000); // the search starts at slide-b and ends at slide-a without a result
+  await expect(page.locator('#dots')).toHaveAttribute('data-skipped', 'Slide A');
+
+  const slideB = page.frames().find((f) => f.url().includes('/slide-b'))!;
+  await slideB.evaluate(() => parent.postMessage({ wall: 'ready' }, '*'));
+  await page.clock.fastForward(10_000);
+  await expect.poll(() => activeSlideUrl(page)).toContain('/slide-b');
 });
 
 // A4: a page posts 'ready' on first paint (site/lib/stage.js signalReady/loop), never gated on
