@@ -206,7 +206,13 @@ function activateLayer(index) {
         clearTimeout(layer.hideTimer);
         layer.hideTimer = setTimeout(() => { layer.el.style.visibility = 'hidden'; }, FADE_MS);
       }
-      postWall(layer, 'idle');
+      // Only idle a layer that has already posted 'ready'. {wall:'idle'} pauses the slide's
+      // render loop (site/lib/stage.js loop()/setIdle()), and that loop is what posts 'ready'
+      // after the first painted frame — idling a layer that hasn't painted yet pauses it before
+      // it can prove itself, so its probe can only time out and it stays skipped until the next
+      // REPROBE_MS cycle (the layer would never become active). A layer still proving itself is
+      // left alone to paint its first frame; a proven one is idled like before.
+      if (layer.ok === true) postWall(layer, 'idle');
     }
   });
 }
