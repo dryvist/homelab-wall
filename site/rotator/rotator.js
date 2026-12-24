@@ -119,7 +119,11 @@ function buildLayers() {
 
 window.addEventListener('message', (e) => {
   if (e.data?.wall !== 'ready') return;
-  layers.find((l) => l.sameOrigin && l.el.contentWindow === e.source)?.finish(true);
+  const layer = layers.find((l) => l.sameOrigin && l.el.contentWindow === e.source);
+  if (!layer) return;
+  layer.finish(true);
+  // activateLayer() leaves an unproven slide running, so a hidden one is paused here.
+  if (!layer.el.classList.contains('active')) postWall(layer, 'idle');
 });
 
 // Re-probe only failed layers; healthy or still-loading pages keep their contexts.
@@ -206,7 +210,9 @@ function activateLayer(index) {
         clearTimeout(layer.hideTimer);
         layer.hideTimer = setTimeout(() => { layer.el.style.visibility = 'hidden'; }, FADE_MS);
       }
-      postWall(layer, 'idle');
+      // 'ready' comes from the render loop that 'idle' pauses (site/lib/stage.js), so a slide
+      // that has not painted yet keeps running; the 'ready' listener pauses it.
+      if (layer.ok === true) postWall(layer, 'idle');
     }
   });
 }
@@ -230,6 +236,7 @@ async function goTo(requestedIndex) {
   try {
     const idx = await resolveSlide(target);
     if (idx !== null) await commit(idx);
+    else scheduleRotate(); // no slide is ready: look again after the next hold
   } finally {
     busy = false;
   }
