@@ -38,6 +38,24 @@ test('a slide whose ready arrives after the probe timeout rejoins rotation on th
   await expect.poll(() => activeSlideUrl(page)).toContain('/slide-b');
 });
 
+// A slide's render loop posts 'ready' and stops on 'idle', so 'idle' may only follow 'ready'.
+test('a hidden slide is paused only after it is ready', async ({ page }) => {
+  await mockSlides(page);
+  await page.route('**/slide-b', (r) => r.fulfill({
+    contentType: 'text/html',
+    body: '<!doctype html><title>Slide B</title><script>window.got = [];' +
+      "addEventListener('message', (e) => got.push(e.data.wall));</script>",
+  }));
+  await page.goto('/');
+  await expect.poll(() => activeSlideUrl(page)).toContain('/slide-a');
+
+  const slideB = page.frames().find((f) => f.url().includes('/slide-b'))!;
+  const got = () => slideB.evaluate(() => (window as unknown as { got: string[] }).got);
+  expect(await got()).toEqual([]);
+  await slideB.evaluate(() => parent.postMessage({ wall: 'ready' }, '*'));
+  await expect.poll(got).toEqual(['idle']);
+});
+
 // A4: a page posts 'ready' on first paint (site/lib/stage.js signalReady/loop), never gated on
 // its own data query resolving — so a slide whose underlying data fetch would take longer than
 // its own rotation hold must still show in the very first cycle, never skipped as "slow".
