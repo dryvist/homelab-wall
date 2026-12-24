@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.1](https://github.com/dryvist/homelab-wall/compare/v0.31.0...v0.31.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **rotator:** idle only slides that have already posted ready ([#202](https://github.com/dryvist/homelab-wall/issues/202)) ([fa04cc0](https://github.com/dryvist/homelab-wall/commit/fa04cc0b82e450bc758416844a956664b7e6295d))
+
 ## [0.31.0](https://github.com/dryvist/homelab-wall/compare/v0.30.0...v0.31.0) (2026-12-12)
 
 
