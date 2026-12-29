@@ -94,6 +94,7 @@ test('default slides place MC7, MC8 and MC9 after LEXICON', async ({ page }) => 
     await page.route(`**${path}`, (r) => r.abort());
   }
   await page.goto('/');
+  await expect(page.locator('iframe')).toHaveCount(9); // built after config.json is read, which page load does not wait for
   const titles = await page.locator('iframe').evaluateAll((els) => els.map((el) => (el as HTMLIFrameElement).title));
   expect(titles).toEqual(['MC1', 'MC2', 'MC3', 'MC4', 'MC5', 'LEXICON', 'AI Benchmark Cockpit', 'SWITCHBOARD', 'Agent Constellation']);
 });
