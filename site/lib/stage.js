@@ -61,8 +61,13 @@ export function hardwareGL() {
     gl = document.createElement('canvas').getContext('webgl');
     if (!gl) return (hardwareGLResult = false);
     const ext = gl.getExtension('WEBGL_debug_renderer_info');
-    const r = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
-    return (hardwareGLResult = !/swiftshader|llvmpipe|software|basic render/i.test(String(r)));
+    const r = String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+    // WebKit names every renderer "Apple GPU". On Linux that hides which one draws, so it counts as software.
+    const hidden = /apple gpu/i.test(r) && /linux/i.test(navigator.platform);
+    hardwareGLResult = !hidden && !/swiftshader|llvmpipe|software|basic render/i.test(r);
+    // Software draws every pixel on the CPU, so quality starts one step down and climbs if frames are light.
+    if (!hardwareGLResult) qTier = Math.max(qTier, TIER_DPR);
+    return hardwareGLResult;
   } catch {
     return (hardwareGLResult = false);
   } finally {

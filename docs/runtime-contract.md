@@ -121,6 +121,8 @@ The feed publisher produces snapshot mode's file. Its contract:
 
 - Pages check for a hardware WebGL renderer.
 - On a software WebGL renderer, MC1 to MC5 draw their 3D scenes in 2D.
+  They start at pixel ratio 1 and raise it when frames are light.
+- WebKit names every renderer "Apple GPU". On Linux that counts as software.
 - `?gl=3d` or `?gl=2d` forces either.
 - Under heavy load, MC2 to MC6 lower their own render quality in steps: pixel ratio first, then bloom, then a cap
   of 30 frames per second. They step back up when frames are light again.

@@ -42,3 +42,45 @@ test('hardwareGL probes once per page and releases its probe context', async ({ 
   expect(result.attempts).toBe(1);
   expect(result.held).toBe(0);
 });
+
+// WebKit reports "Apple GPU" on every machine, so on Linux the name says nothing about the renderer.
+for (const [platform, hardware] of [['Linux x86_64', false], ['MacIntel', true]] as const) {
+  test(`hardwareGL is ${hardware} for an "Apple GPU" on ${platform}`, async ({ page }) => {
+    await page.addInitScript((name) => {
+      Object.defineProperty(navigator, 'platform', { get: () => name });
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+        if (type === 'webgl') return { getExtension: () => ({ UNMASKED_RENDERER_WEBGL: 1, loseContext() {} }), getParameter: () => 'Apple GPU' };
+        return (original as (...a: unknown[]) => unknown).call(this, type, ...rest);
+      } as typeof HTMLCanvasElement.prototype.getContext;
+    }, platform);
+    await mockFeeds(page);
+    await page.goto('/mc5/?gl=2d');
+    const stage = await page.evaluate(async (url) => {
+      const { hardwareGL, adaptiveDpr } = await import(url);
+      return { hardware: hardwareGL(), ratio: adaptiveDpr() };
+    }, '/lib/stage.js');
+    expect(stage.hardware).toBe(hardware);
+    if (!hardware) expect(stage.ratio, 'software starts at pixel ratio 1').toBe(1);
+  });
+}
+
+// Software renderers get the 2D scenes, so the 3D ones are asked for by name.
+for (const slide of ['mc2', 'mc3', 'mc4', 'mc5']) {
+  test(`${slide} paints its 3D scene when asked for it`, async ({ page, browserName }) => {
+    test.skip(browserName !== 'webkit', 'one engine is enough: software 3D is slow');
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    await page.addInitScript(() => {
+      const gl = WebGL2RenderingContext.prototype as unknown as Record<string, (...a: unknown[]) => unknown>;
+      for (const name of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced']) {
+        const original = gl[name];
+        gl[name] = function (...args) { (window as unknown as { __drawn: boolean }).__drawn = true; return original.apply(this, args); };
+      }
+    });
+    await mockFeeds(page);
+    await page.goto(`/${slide}/?gl=3d`);
+    await page.waitForFunction(() => (window as unknown as { __drawn?: boolean }).__drawn);
+    expect(errors).toEqual([]);
+  });
+}
