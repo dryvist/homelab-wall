@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.2](https://github.com/dryvist/homelab-wall/compare/v0.31.1...v0.31.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **wall:** draw in 2D where WebKit hides a software renderer ([#206](https://github.com/dryvist/homelab-wall/issues/206)) ([b45ee1d](https://github.com/dryvist/homelab-wall/commit/b45ee1d70a6aad52e0edd0e566cd3ec8a88700a3))
+
 ## [0.31.1](https://github.com/dryvist/homelab-wall/compare/v0.31.0...v0.31.1) (2026-12-24)
 
 
