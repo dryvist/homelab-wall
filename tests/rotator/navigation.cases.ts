@@ -41,6 +41,18 @@ test('hold pins for holdSeconds and restarts on each input', async ({ page }) =>
   await expect.poll(() => activeSlideUrl(page)).toContain('/slide-b');
 });
 
+// Chromium can send a mousemove at 0,0 while the page loads, before the iframes cover it.
+test('a mousemove without a changed position does not hold the slide', async ({ page }) => {
+  await page.clock.install();
+  await mockSlides(page, 30);
+  await page.goto('/');
+  await expect.poll(() => activeSlideUrl(page)).toContain('/slide-a');
+
+  await page.evaluate(() => document.dispatchEvent(new MouseEvent('mousemove', { clientX: 0, clientY: 0 })));
+  await page.clock.fastForward(10_000);
+  await expect.poll(() => activeSlideUrl(page)).toContain('/slide-b');
+});
+
 test('P toggles an indefinite pause', async ({ page }) => {
   await page.clock.install();
   await mockSlides(page);
