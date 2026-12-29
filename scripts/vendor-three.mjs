@@ -20,13 +20,8 @@ if (!existsSync(src)) {
 }
 
 rmSync(dest, { recursive: true, force: true });
-mkdirSync(dest, { recursive: true });
-cpSync(join(src, 'build/three.module.js'), join(dest, 'three.module.js'));
-// three.module.js imports from './three.core.js' internally (0.186 split the build in two).
-cpSync(join(src, 'build/three.core.js'), join(dest, 'three.core.js'));
-// 'three/webgpu' (WebGPURenderer, node materials) and 'three/tsl' share that same core file.
-cpSync(join(src, 'build/three.webgpu.js'), join(dest, 'three.webgpu.js'));
-cpSync(join(src, 'build/three.tsl.js'), join(dest, 'three.tsl.js'));
+// The builds import each other, and which files they split into changes between versions.
+cpSync(join(src, 'build'), dest, { recursive: true });
 cpSync(join(src, 'examples/jsm/postprocessing'), join(dest, 'addons/postprocessing'), { recursive: true });
 cpSync(join(src, 'examples/jsm/shaders'), join(dest, 'addons/shaders'), { recursive: true });
 // Only the TSL display nodes mc3's WebGPU scene imports; each imports nothing but three/webgpu
