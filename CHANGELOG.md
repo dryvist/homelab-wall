@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.3](https://github.com/dryvist/homelab-wall/compare/v0.31.2...v0.31.3) (2026-12-29)
+
+
+### Bug Fixes
+
+* **rotator:** hold a slide only when the pointer moved ([#209](https://github.com/dryvist/homelab-wall/issues/209)) ([e185bab](https://github.com/dryvist/homelab-wall/commit/e185babea9714efcfa9bdedcb6bb1b52d2fe39fa))
+
 ## [0.31.2](https://github.com/dryvist/homelab-wall/compare/v0.31.1...v0.31.2) (2026-12-29)
 
 
