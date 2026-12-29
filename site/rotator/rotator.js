@@ -285,7 +285,16 @@ function showDots() {
   hideDotsTimer = setTimeout(() => dotsEl.classList.remove('visible'), IDLE_HIDE_MS);
 }
 
-document.addEventListener('mousemove', () => { showDots(); pin(); });
+// The browser sends a mousemove of its own when the layout changes under a resting pointer, at the
+// position it last reported (0,0 before any). Only a changed position is a person's touch.
+let pointerAt = '0,0';
+document.addEventListener('mousemove', (e) => {
+  const at = `${e.clientX},${e.clientY}`;
+  if (at === pointerAt) return;
+  pointerAt = at;
+  showDots();
+  pin();
+});
 document.addEventListener('click', (e) => {
   if (e.target.closest('.dot')) return;
   showDots();
